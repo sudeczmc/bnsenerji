@@ -24,6 +24,9 @@
 - [x] **Manuel deploy çözüldü** (2026-06-11) — CF Worker `bnsenerji` 5 Haz'dan beri auto-deploy etmiyordu (6 gün; tüm commit'ler GitHub'da ama canlıya gitmemiş). CF API token (Workers Scripts Write, hesap sudenurczmc, Account ID `cd7916cd7412854204436c89ed54ebfe`) ile `wrangler deploy --name bnsenerji` (dist/client'ten, .wrangler kenara alınarak) → canlı. Bing tag + Wikidata sameAs doğrulandı canlıda.
 - [ ] **⚠️ Auto-deploy CI neden durdu — kök sebep bulunmadı** · *Sen (panel)* — Workers & Pages → bnsenerji → Settings/Builds: GitHub auto-deploy build'leri fail mi, tetik mi kopuk? Bulunana kadar **her push sonrası manuel `wrangler deploy` gerekiyor** (token ile ben yaparım). Token bu oturum duruyor, sonunda sil.
 
+## 🟡 DEPLOY BEKLİYOR — ultra-AEO entity grounding (2026-06-18)
+- [ ] **Commit `a88a038` canlıya al** · *token gerek* — DefinedTermSet #bns-terms + Organization.knowsAbout (9 kavram) + hizmet sayfalarında DefinedTerm #concept (görünür TL;DR tanımıyla) + Service.about→#concept + WebPage.mainEntity→#service + HowTo @id/inLanguage. Build temiz, JSON-LD doğrulandı, GitHub'da push'lu. **Auto-deploy CI hâlâ kopuk** → manuel: `cd dist/client && CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=cd7916cd7412854204436c89ed54ebfe npx wrangler deploy --name bnsenerji`. Sude token verince canlıya al + curl "bns-terms" doğrula + `npm run indexnow`.
+
 ## 🔵 SIRADAKİ AKTİF — Bing Webmaster (Sude doğrulayacak)
 - [x] **Bing meta tag eklendi + canlı** (2026-06-11, commit e4275b4) — `373A1CDF5740BD1D9330726FABB30BBE` Layout head'de, canlıda doğrulandı.
 - [x] **Bing doğrulandı + sitemap + 19 URL push** (2026-06-12) — IsVerified:true. SubmitFeed (sitemap-index.xml) + SubmitUrlbatch 19 URL, ikisi de kabul ({"d":null}). API key `b8162c5d...` (Sude'nin Bing Webmaster key'i). Kota 81/gün, 1881/ay. ChatGPT Search Bing'den besleniyor → AI citation hızlanır.
