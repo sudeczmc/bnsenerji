@@ -108,6 +108,11 @@ const urunSchema = {
           priceCurrency: "TRY",
           valueAddedTaxIncluded: true,
         },
+        shippingDetails: {
+          "@type": "OfferShippingDetails",
+          doesNotShip: true,
+          shippingDestination: { "@type": "DefinedRegion", addressCountry: "TR" },
+        },
         seller: { "@id": "https://bnsenerjidogalgaz.com/#business" },
         areaServed: [
           { "@type": "City", name: "Polatlı" },
