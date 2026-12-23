@@ -1,0 +1,11 @@
+{
+  // Cloudflare otomatik yayını bu dosyayla çalışır. Panelde "Build command" boş olduğu
+  // için bu dosya yokken `npx wrangler deploy` siteyi kendisi tanımaya çalışıp 30 dk
+  // takılıyordu (2026-12-23). name canlı worker'ın adı olmalı: bnsenerji.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bnsenerji",
+  "compatibility_date": "2026-05-20",
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist/client" },
+  "observability": { "enabled": true }
+}
