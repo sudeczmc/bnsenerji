@@ -30,6 +30,9 @@ export interface Hizmet {
   slug: string;
   ad: string;
   kisaAd: string;
+  /** Google sonucunda görünen başlık ve açıklama (sayfada görünmez) */
+  aramaBaslik?: string;
+  aramaAciklama?: string;
   ozet: string;
   gorsel: string;
   tldr: string;
@@ -45,6 +48,9 @@ export interface Hizmet {
 export const hizmetler: Hizmet[] = [
   {
     slug: "dogalgaz-tesisati",
+    aramaBaslik: "Polatlı Doğalgaz Tesisatı — Polgaz Sertifikalı Firma | BNS",
+    aramaAciklama:
+      "Polatlı'da konut ve iş yeri doğalgaz tesisatı: proje, borulama, sızdırmazlık testi ve Polgaz onay süreci. PG-1065 sertifikalı. Keşif ücretsiz: 0 532 499 39 86.",
     surecBaslik: "Doğalgaz tesisatı nasıl yapılır?",
     alanBaslik: "Doğalgaz tesisatı hangi yapılarda uygulanır?",
     ad: "Doğalgaz Tesisatı & Projelendirme",
@@ -74,6 +80,9 @@ export const hizmetler: Hizmet[] = [
   },
   {
     slug: "isi-pompasi",
+    aramaBaslik: "Polatlı Isı Pompası — Ücretsiz Keşif | BNS Enerji",
+    aramaAciklama:
+      "Polatlı'da ısı pompası: ısıtma, soğutma ve sıcak su tek sistemde. Uygun marka ve kapasite keşifte birlikte belirlenir. Keşif ücretsiz: 0 532 499 39 86.",
     surecBaslik: "Isı pompası nasıl monte edilir?",
     alanBaslik: "Isı pompası hangi yapılarda kullanılır?",
     ad: "Isı Pompası Montajı",
@@ -131,6 +140,9 @@ export const hizmetler: Hizmet[] = [
   },
   {
     slug: "klima",
+    aramaBaslik: "Polatlı Klima Satışı ve Montajı — Ücretsiz Keşif | BNS",
+    aramaAciklama:
+      "Polatlı'da split, multisplit ve VRF klima. İsteğinize ve bütçenize uygun marka; montaj üreticinin yetkili servisinden. Keşif ücretsiz: 0 532 499 39 86.",
     surecBaslik: "Klima nasıl seçilir ve monte edilir?",
     alanBaslik: "Klima hangi yapılarda kullanılır?",
     ad: "Klima Sistemleri",
@@ -230,6 +242,9 @@ export const hizmetler: Hizmet[] = [
   },
   {
     slug: "kombi",
+    aramaBaslik: "Polatlı Kombi Satışı ve Montajı — Ücretsiz Keşif | BNS",
+    aramaAciklama:
+      "Polatlı'da kombi seçimi, doğalgaz projesi, montaj, sızdırmazlık testi ve gaz açma süreci tek elden. Keşif ücretsiz: 0 532 499 39 86.",
     surecBaslik: "Kombi nasıl seçilir ve monte edilir?",
     alanBaslik: "Kombi hangi yapılarda kullanılır?",
     ad: "Kombi Satışı ve Montajı",
@@ -276,6 +291,9 @@ export const hizmetler: Hizmet[] = [
   },
   {
     slug: "kombi-degisimi",
+    aramaBaslik: "Polatlı Kombi Değişimi — Ücretsiz Keşif | BNS Enerji",
+    aramaAciklama:
+      "Polatlı'da eski kombinin yoğuşmalı kombiyle değişimi: sökme, baca uyarlaması, montaj ve gaz açma süreci tek elden. Keşif ücretsiz: 0 532 499 39 86.",
     surecBaslik: "Kombi değişimi nasıl yapılır?",
     alanBaslik: "Hangi durumlarda kombi değişimi gerek olur?",
     ad: "Kombi Değişimi",

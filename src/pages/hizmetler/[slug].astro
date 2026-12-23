@@ -80,8 +80,8 @@ const faqSchema = {
 ---
 
 <Layout
-  title={`Polatlı ${hizmet.kisaAd} — BNS Enerji & Doğalgaz`}
-  description={`Polatlı'da ${hizmet.kisaAd.toLowerCase()} hizmeti — ${hizmet.ozet}`}
+  title={hizmet.aramaBaslik ?? `Polatlı ${hizmet.kisaAd} — BNS Enerji & Doğalgaz`}
+  description={hizmet.aramaAciklama ?? `Polatlı'da ${hizmet.kisaAd.toLocaleLowerCase("tr").replace("vrf", "VRF")} hizmeti — ${hizmet.ozet}`}
   extraSchemas={[conceptTerm, serviceSchema, howToSchema, faqSchema]}
   mainEntityId={sayfaURL + "#service"}
   breadcrumbs={[
