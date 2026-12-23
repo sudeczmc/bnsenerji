@@ -62,9 +62,9 @@ const urunler = [
   },
 ];
 
-/* ── SCHEMA: ItemList + Product (enriched) — Product name kategori (agnostik),
-   brand: Bosch (vitrindeki model için doğru), additionalProperty'de vitrin
-   notu + diğer marka talebi bilgisi → Knowledge Graph derinliği. ── */
+/* ── SCHEMA: ItemList + Service — fiyat sitede yayınlanmıyor. Google, Product/Offer
+   için fiyat zorunlu tuttuğundan (GSC "Geçersiz" 4/4) kartlar Service olarak
+   işaretlenir. Fiyat yayınlanmadan Product'a geri dönme. ── */
 const urunSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
@@ -75,51 +75,17 @@ const urunSchema = {
     "@type": "ListItem",
     position: i + 1,
     item: {
-      "@type": "Product",
-      "@id": `https://bnsenerjidogalgaz.com/urunler/#product-${i + 1}`,
+      "@type": "Service",
+      "@id": `https://bnsenerjidogalgaz.com/urunler/#urun-${i + 1}`,
       name: u.kategori,
-      description: u.aciklama,
+      description: `${u.aciklama} ${u.ozellikler.join(". ")}.`,
       image: `https://bnsenerjidogalgaz.com${u.gorsel}`,
-      brand: {
-        "@type": "Brand",
-        name: "Bosch",
-        url: "https://www.bosch.com.tr/",
-      },
-      manufacturer: {
-        "@type": "Organization",
-        name: "Bosch Thermotechnik",
-        url: "https://www.bosch-thermotechnology.com/",
-      },
-      category: "HVAC / İklimlendirme, Isıtma ve Soğutma Sistemleri",
-      additionalProperty: [
-        { "@type": "PropertyValue", name: "Vitrin örneği", value: u.vitrinMarka },
-        { "@type": "PropertyValue", name: "Marka politikası", value: "Müşterinin isteğine ve bütçesine uygun farklı marka talepleri keşifte birlikte değerlendirilir" },
-        ...u.ozellikler.map((o) => ({
-          "@type": "PropertyValue",
-          value: o,
-        })),
+      url: "https://bnsenerjidogalgaz.com/urunler/",
+      provider: { "@id": "https://bnsenerjidogalgaz.com/#business" },
+      areaServed: [
+        { "@type": "City", name: "Polatlı" },
+        { "@type": "AdministrativeArea", name: "Ankara" },
       ],
-      offers: {
-        "@type": "Offer",
-        availability: "https://schema.org/InStock",
-        priceCurrency: "TRY",
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          priceCurrency: "TRY",
-          valueAddedTaxIncluded: true,
-        },
-        shippingDetails: {
-          "@type": "OfferShippingDetails",
-          doesNotShip: true,
-          shippingDestination: { "@type": "DefinedRegion", addressCountry: "TR" },
-        },
-        seller: { "@id": "https://bnsenerjidogalgaz.com/#business" },
-        areaServed: [
-          { "@type": "City", name: "Polatlı" },
-          { "@type": "AdministrativeArea", name: "Ankara" },
-        ],
-        url: "https://bnsenerjidogalgaz.com/iletisim/",
-      },
     },
   })),
 };
